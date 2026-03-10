@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NAMMA SURAKSHA – Civic Sentinel Safety System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div>
+            <div class="header-title">NAMMA SURAKSHA</div>
+            <div class="header-subtitle"><i class="fas fa-shield-alt"></i> Civic Sentinel Safety System</div>
+        </div>
+        <button class="theme-toggle" id="theme-btn">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- === HOME SCREEN === -->
+        <div id="home-screen" class="screen active">
+            
+            <div class="card text-center" style="margin-top:-10px; margin-bottom:20px; border-color:var(--danger); background:rgba(239,68,68,0.05); padding:15px;">
+                <h3 style="color:var(--danger); font-size:1.1rem; margin-bottom:5px;"><i class="fas fa-shield-halved"></i> Safety System Active</h3>
+                <p style="font-size:0.8rem; color:var(--text-light);" id="status-text">Your location and emergency services are ready.</p>
+            </div>
+
+            <!-- Big SOS Button -->
+            <div class="sos-container">
+                <button class="sos-btn" id="btn-sos">
+                    SOS
+                    <span>Emergency</span>
+                </button>
+            </div>
+
+            <div class="action-grid mt-15">
+                <div class="action-btn" id="btn-fake-call">
+                    <i class="fas fa-phone-volume" style="color:#10b981;"></i>
+                    Fake Call
+                </div>
+                <div class="action-btn" id="btn-siren">
+                    <i class="fas fa-bullhorn" style="color:#ef4444;"></i>
+                    Police Siren
+                </div>
+                <div class="action-btn" id="btn-camera">
+                    <i class="fas fa-video" style="color:#f59e0b;"></i>
+                    Record Evidences
+                </div>
+                <div class="action-btn" id="btn-voice-cmd">
+                    <i class="fas fa-microphone-alt" style="color:#8b5cf6;"></i>
+                    Voice Command
+                </div>
+                <div class="action-btn" id="btn-night-mode">
+                    <i class="fas fa-moon" style="color:#374151;"></i>
+                    Night Safety Mode
+                </div>
+                <div class="action-btn" id="btn-nearest-hosp">
+                    <i class="fas fa-hospital" style="color:#ec4899;"></i>
+                    Nearest Hospital
+                </div>
+            </div>
+
+            <!-- Video Preview (Hidden initially) -->
+            <div class="video-container" id="video-container">
+                <video id="camera-preview" autoplay playsinline></video>
+                <div style="padding:15px; background:var(--card-bg);">
+                    <button class="btn-primary btn-danger" id="btn-stop-camera" style="margin-top:0;"><i class="fas fa-stop-circle"></i> Stop Recording</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- === LOCATION SCREEN === -->
+        <div id="location-screen" class="screen">
+            <div class="card" style="padding-bottom:15px;">
+                <h3 class="card-title"><i class="fas fa-map-marked-alt" style="color:var(--primary)"></i> Live Google GPS tracking</h3>
+                <div class="map-container" id="map-wrapper">
+                    <iframe id="map-canvas" src="https://maps.google.com/maps?q=Bengaluru&t=&z=13&ie=UTF8&iwloc=&output=embed" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+                </div>
+                <div id="location-address" class="mb-15 text-center" style="font-size:0.9rem; font-weight:600; color:var(--text-dark);">
+                    <i class="fas fa-spinner fa-spin"></i> Fetching Live GPS...
+                </div>
+                
+                <div class="d-flex">
+                    <button class="btn-primary flex-1" id="btn-get-loc"><i class="fas fa-location-crosshairs"></i> Get Loc</button>
+                    <button class="btn-primary flex-1 btn-success" id="btn-share-loc"><i class="fas fa-share-nodes"></i> Share</button>
+                </div>
+                <button class="btn-primary mt-15 w-100 btn-outline" id="btn-track-live" style="color:var(--text-dark); border-color:var(--border);">
+                    <i class="fas fa-location-dot text-danger"></i> Start Live Tracking
+                </button>
+                
+                <div class="action-grid mt-15">
+                     <div class="action-btn" id="btn-police-stn" style="padding:15px 10px;">
+                        <i class="fas fa-building-user text-primary" style="font-size:1.8rem;"></i> Nearest Police
+                    </div>
+                     <div class="action-btn" id="btn-hosp-stn-loc" style="padding:15px 10px;">
+                        <i class="fas fa-hospital-user text-danger" style="font-size:1.8rem;"></i> Nearest Hospital
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === REPORT SCREEN === -->
+        <div id="report-screen" class="screen">
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-triangle-exclamation" style="color:var(--warning)"></i> Civic & Traffic Report</h3>
+                <p style="font-size:0.85rem; margin-bottom:20px; color:var(--text-light); line-height:1.4;">Report traffic violations or public nuisance directly to the local authorities with GPS and evidence.</p>
+                
+                <div class="form-group">
+                    <label>Select Violation / Problem</label>
+                    <select class="form-control" id="report-type" style="font-weight:600;">
+                        <option value="Signal jumping">Signal jumping</option>
+                        <option value="Wrong side">Wrong side driving</option>
+                        <option value="Accident">Accident</option>
+                        <option value="Drink and drive">Drink & drive</option>
+                        <option value="No helmet">No helmet</option>
+                        <option value="No seat belt">No seat belt</option>
+                        <option value="Overspeed">Overspeeding</option>
+                        <option value="Parking issue">Illegal Parking</option>
+                        <option value="Road blocking">Road blocking</option>
+                        <option value="Public fight">Public fight</option>
+                        <option value="Harassing girls">Harassing women / Eve teasing</option>
+                        <option value="Stalking">Stalking</option>
+                        <option value="Vulgar words">Vulgar words</option>
+                        <option value="Abusing public">Abusing public</option>
+                        <option value="Public nuisance">Public nuisance</option>
+                        <option value="Drunk problem">Drunk problem</option>
+                        <option value="Illegal racing">Illegal racing</option>
+                        <option value="Dangerous driving">Dangerous driving</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="form-control" id="report-text" placeholder="Explain the incident briefly..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Attach Evidence</label>
+                    <div class="d-flex">
+                        <button class="btn-primary w-100 btn-outline" style="border-style:dashed;" onclick="document.getElementById('file-upload').click()">
+                            <i class="fas fa-cloud-upload-alt"></i> Upload Photo / Video
+                        </button>
+                        <input type="file" id="file-upload" accept="image/*,video/*" hidden>
+                    </div>
+                </div>
+
+                <div class="form-group mb-15">
+                    <label>Location Source</label>
+                    <button class="btn-primary w-100" id="btn-attach-loc" style="background:var(--border); color:var(--text-dark); box-shadow:none;">
+                        <i class="fas fa-map-pin text-danger"></i> Attach Current GPS
+                    </button>
+                </div>
+
+                <button class="btn-primary btn-danger mt-15" id="btn-submit-report"><i class="fas fa-paper-plane"></i> Submit to Authorities</button>
+            </div>
+        </div>
+
+        <!-- === MEDICAL SCREEN === -->
+        <div id="medical-screen" class="screen">
+            <div class="card" style="border-color:var(--danger); border-width:2px;">
+                <h3 class="card-title text-danger"><i class="fas fa-heart-pulse"></i> Fall / Health Alert</h3>
+                <p style="font-size:0.8rem; margin-bottom:15px;">Instantly send emergency alert with GPS to nearest hospital & family contacts.</p>
+                
+                <div class="action-grid mt-15 mb-15">
+                    <div class="action-btn" onclick="triggerHealthAlert('Heart attack')" style="color:#ef4444; border-color:rgba(239,68,68,0.2);">
+                        <i class="fas fa-heart-crack"></i> Heart Attack
+                    </div>
+                    <div class="action-btn" onclick="triggerHealthAlert('Breathing issue')" style="color:#4f46e5; border-color:rgba(79,70,229,0.2);">
+                        <i class="fas fa-lungs"></i> Breathing
+                    </div>
+                    <div class="action-btn" onclick="triggerHealthAlert('Accident injury')" style="color:#f59e0b; border-color:rgba(245,158,11,0.2);">
+                        <i class="fas fa-truck-medical"></i> Accident
+                    </div>
+                    <div class="action-btn" onclick="triggerHealthAlert('Kidney pain')" style="color:#ec4899; border-color:rgba(236,72,153,0.2);">
+                        <i class="fas fa-disease"></i> Kidney Pain
+                    </div>
+                    <div class="action-btn" onclick="triggerHealthAlert('Dizziness')" style="color:#8b5cf6; border-color:rgba(139,92,246,0.2);">
+                        <i class="fas fa-dizzy"></i> Dizziness
+                    </div>
+                    <div class="action-btn" onclick="callAmbulance()" style="background:var(--danger); color:white; border:none; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);">
+                        <i class="fas fa-truck-medical" style="color:white; font-size:2rem; margin-bottom:-5px;"></i> Call 108
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-file-medical" style="color:#10b981;"></i> Medical ID & Report</h3>
+                <div style="background:var(--bg-color); padding:15px; border-radius:10px; margin-bottom:15px; font-size:0.9rem; line-height:1.5; border:1px solid var(--border);" id="med-info-summary">
+                    <div style="color:var(--text-light); text-align:center;">
+                        <i class="fas fa-info-circle mb-15" style="font-size:2rem;"></i><br>
+                        Update your medical info in the Profile tab so it can be sent to doctors instantly during an emergency.
+                    </div>
+                </div>
+                <button class="btn-primary btn-success w-100" id="btn-send-med"><i class="fas fa-share-square"></i> Send ID to Hospital</button>
+            </div>
+        </div>
+
+        <!-- === PROFILE SCREEN (Registration) === -->
+        <div id="profile-screen" class="screen">
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-id-badge text-primary"></i> User Registration</h3>
+                <p style="font-size:0.8rem; margin-bottom:15px; color:var(--text-light);">Registration is required. Data is securely saved in local storage.</p>
+                <form id="reg-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="reg-name" class="form-control" required placeholder="Ex: Anjali Sharma">
+                    </div>
+                    <div class="form-group">
+                        <label>Your Phone Number</label>
+                        <input type="tel" id="reg-phone" class="form-control" required placeholder="+91 ">
+                    </div>
+                    <div class="form-group">
+                        <label>Parent / Guardian Number</label>
+                        <input type="tel" id="reg-parent" class="form-control" required placeholder="+91 ">
+                    </div>
+                    <div class="form-group">
+                        <label>Emergency Contacts</label>
+                        <input type="text" id="reg-contacts" class="form-control" required placeholder="Comma separated (+91... , +91...)">
+                    </div>
+                    <div class="form-group">
+                        <label>Home Address</label>
+                        <textarea id="reg-address" class="form-control" required placeholder="Flat/House No, Area, City..."></textarea>
+                    </div>
+                    
+                    <div style="margin:25px 0 15px; border-top:1px dashed var(--border); padding-top:20px;">
+                        <h4 style="margin-bottom:15px; display:flex; align-items:center; gap:8px;"><i class="fas fa-briefcase-medical text-danger"></i> Health & Medical Info</h4>
+                        <div class="d-flex mb-15">
+                            <div class="flex-1">
+                                <label>Blood Group</label>
+                                <select id="reg-blood" class="form-control">
+                                    <option value="">Select</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                    <option value="Unknown">Unknown</option>
+                                </select>
+                            </div>
+                            <div class="flex-1">
+                                <label>BP / Sugar Problem</label>
+                                <select id="reg-bp" class="form-control">
+                                    <option value="None">None</option>
+                                    <option value="BP Only">BP Only</option>
+                                    <option value="Sugar Only">Sugar/Diabetes Only</option>
+                                    <option value="Both">Both BP & Sugar</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Allergies</label>
+                            <input type="text" id="reg-allergy" class="form-control" placeholder="E.g., Peanuts, Dust, Penicillin (Leave empty if none)">
+                        </div>
+                        <div class="form-group">
+                            <label>Existing Conditions (Heart, Kidney, Asthma, etc.)</label>
+                            <textarea id="reg-disease" class="form-control" placeholder="Provide any details about existing medical conditions..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="margin-top:20px;"><i class="fas fa-save"></i> Save Profile Securely</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a class="nav-item active" data-target="home-screen">
+            <i class="fas fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a class="nav-item" data-target="location-screen">
+            <i class="fas fa-map-location-dot"></i>
+            <span>GPS Area</span>
+        </a>
+        <a class="nav-item" data-target="report-screen">
+            <i class="fas fa-camera"></i>
+            <span>Report</span>
+        </a>
+        <a class="nav-item" data-target="medical-screen">
+            <i class="fas fa-kit-medical"></i>
+            <span>Medical</span>
+        </a>
+        <a class="nav-item" data-target="profile-screen">
+            <i class="fas fa-user-shield"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- Fake Call UI Modal -->
+    <div id="fake-call-screen">
+        <div class="caller-info">
+            <p style="text-transform:uppercase; letter-spacing:1px; margin-bottom:5px;">Incoming call</p>
+            <h2 id="caller-name">Police</h2>
+            <p id="call-status">Mobile</p>
+        </div>
+        <div class="call-actions">
+            <button class="call-btn call-reject" onclick="endFakeCall()">
+                <i class="fas fa-phone" style="transform:rotate(135deg);"></i>
+            </button>
+            <button class="call-btn call-accept" onclick="acceptFakeCall()">
+                <i class="fas fa-phone"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hidden audio for Siren, Fake Call -->
+    <audio id="siren-audio" src="https://www.soundjay.com/misc/sounds/police-siren-1.mp3" loop preload="auto"></audio>
+    <audio id="ringtone-audio" src="https://www.soundjay.com/phone/sounds/telephone-ring-04.mp3" loop preload="auto"></audio>
+
+    <!-- Feedback UI elements -->
+    <div class="toast" id="toast">Message</div>
+    <div class="flash-screen" id="flash-screen"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
